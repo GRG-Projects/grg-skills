@@ -22,7 +22,7 @@ The repo's `.pre-commit-config.yaml` and `ruff.toml` win over this file. Hooks a
    - `# pep3102: ignore` only when a protocol or third-party callback passes arguments positionally; name it in the output.
    - Existing public parameter made keyword-only: add $KW_DECORATOR.
 2. Docstrings ($PARAM_ENTRY): a numpy docstring on every function, private included; parameters in signature order as $PARAM_ENTRY; required ones never `optional`; no default values written in the text.
-3. No mutable defaults; default to `None`. Imports at module top only. Aliases: $ALIASES.
+3. No mutable defaults; default to `None`. Imports at module top, including any the diff adds inside existing functions; a function-level import only breaks an import cycle or defers an optional dependency, and the output names which. Aliases: $ALIASES.
 4. The profile's `code-style` section rules.
 
 ## Steps
@@ -30,7 +30,8 @@ The repo's `.pre-commit-config.yaml` and `ruff.toml` win over this file. Hooks a
 2. `fix`: `pre-commit run --files FILES` until it passes, fixing by hand what it cannot. Without pre-commit: `ruff check --fix PY`, `ruff format PY`, `$PEP3102_CHECK PEP`, `codespell FILES`, plus the profile's `code-style` checks. Never install packages.
 3. `check`: `ruff check --no-fix PY`, `ruff format --check PY`, `$PEP3102_CHECK PEP`, `codespell FILES`, plus the profile's `code-style` checks.
 4. Unless $PARAM_ENTRY is none, both modes: `ruff check --isolated --select D417 --config "lint.pydocstyle.convention='numpy'" PY`, then read changed signatures and docstrings against rules 1, 2 and 4 (hooks miss required keyword-only parameters and `optional`).
-5. A missing tool is `not run: <tool> missing`, never passed.
+5. Both modes: `git diff -U0 BASE -- PY '*.pyx' | grep -nE '^\+\s+(from \S+ )?import '`, with BASE the caller's base or else `HEAD`, lists function-level imports the diff adds; `fix` moves each to the module top, `check` reports it (rule 3).
+6. A missing tool is `not run: <tool> missing`, never passed.
 
 ## Output
 Each command with pass/fail, then `path:line: rule <n>: problem: fix` per problem; `fix` also lists changed files. Clean: `Style clean`.
