@@ -15,8 +15,9 @@ plugins/
       clarify/SKILL.md                   top-level, invokes project code-map
       code-map/SKILL.md                  top-level, invokes nothing (does work, no deps)
       code-style/SKILL.md                top-level, invokes project python-env
-      develop/SKILL.md                   top-level, invokes project python-env clarify develop/reuse develop/module-functions develop/public-api test-design code-style prune laconic-docstrings no-obvious-comments check-tutorials api-changes code-map
+      develop/SKILL.md                   top-level, invokes project python-env clarify develop/todo develop/reuse develop/module-functions develop/public-api test-design code-style prune laconic-docstrings no-obvious-comments check-tutorials api-changes code-map
       develop/reuse/SKILL.md             nested in develop, invokes code-map
+      develop/todo/SKILL.md              nested in develop, invokes nothing (info-only)
       develop/module-functions/SKILL.md  nested in develop, invokes develop/public-api
       develop/public-api/SKILL.md        nested in develop, invokes project
       laconic-docstrings/SKILL.md        top-level, invokes python-env
@@ -50,6 +51,7 @@ graph TD
   develop --> project
   develop --> python-env
   develop --> clarify
+  develop --> todo["develop/todo"]
   develop --> reuse["develop/reuse"]
   develop --> modfn["develop/module-functions"]
   develop --> pubapi["develop/public-api"]
@@ -171,7 +173,7 @@ Ask in plain words; each skill's `description` says when it triggers, and Claude
 | `python-env` | choose or change the conda env or venv that runs Python | `which Python environment will you use?` |
 | `graphics`, `shaders`, `gpu-performance`, `visual-check`, `render-tests` (`grg-fury`) | FURY rendering checks, run by the FURY profile from `develop`, `review` and `test-design` | `show how this actor looks before and after` |
 
-`reuse`, `module-functions`, `public-api`, `placement` and `commit-style` run inside `develop`, `review` and `pr-prepare`, and you can ask for them by name.
+`todo`, `reuse`, `module-functions`, `public-api`, `placement` and `commit-style` run inside `develop`, `review` and `pr-prepare`, and you can ask for them by name.
 
 ## Python environment
 
