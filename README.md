@@ -12,10 +12,11 @@ plugins/
     skills/
       api-changes/SKILL.md               top-level, invokes project
       check-tutorials/SKILL.md           top-level, invokes project python-env
+      tutorial-prose/SKILL.md            top-level, invokes project
       clarify/SKILL.md                   top-level, invokes project code-map
       code-map/SKILL.md                  top-level, invokes nothing (does work, no deps)
       code-style/SKILL.md                top-level, invokes project python-env
-      develop/SKILL.md                   top-level, invokes project python-env clarify develop/todo develop/reuse develop/module-functions develop/public-api test-design code-style prune laconic-docstrings no-obvious-comments check-tutorials api-changes code-map
+      develop/SKILL.md                   top-level, invokes project python-env clarify develop/todo develop/reuse develop/module-functions develop/public-api test-design code-style prune laconic-docstrings no-obvious-comments check-tutorials tutorial-prose api-changes code-map
       develop/reuse/SKILL.md             nested in develop, invokes code-map
       develop/todo/SKILL.md              nested in develop, invokes nothing (info-only)
       develop/module-functions/SKILL.md  nested in develop, invokes develop/public-api
@@ -28,7 +29,7 @@ plugins/
       project/SKILL.md                   top-level, info-only; dipy.md, fury.md, polyxios.md and generic.md hold per-project values
       prune/SKILL.md                     top-level, invokes python-env
       python-env/SKILL.md                top-level, invokes nothing; asks which conda env or venv runs Python
-      review/SKILL.md                    top-level, invokes project develop/reuse develop/module-functions develop/public-api review/placement test-design code-style laconic-docstrings no-obvious-comments prune check-tutorials api-changes
+      review/SKILL.md                    top-level, invokes project develop/reuse develop/module-functions develop/public-api review/placement test-design code-style laconic-docstrings no-obvious-comments prune check-tutorials tutorial-prose api-changes
       review/placement/SKILL.md          nested in review, invokes project code-map
       test-design/SKILL.md               top-level, invokes project python-env
   grg-fury/
@@ -61,6 +62,7 @@ graph TD
   develop --> laconic-docstrings
   develop --> no-obvious-comments
   develop --> check-tutorials
+  develop --> tutorial-prose
   develop --> api-changes
   develop --> code-map
   clarify --> project
@@ -78,6 +80,7 @@ graph TD
   review --> no-obvious-comments
   review --> prune
   review --> check-tutorials
+  review --> tutorial-prose
   review --> api-changes
   review --> project
   test-design --> project
@@ -102,6 +105,7 @@ graph TD
   test-design -.->|fury profile| render-tests
   api-changes --> project
   check-tutorials --> project
+  tutorial-prose --> project
   code-style --> project
   no-obvious-comments --> project
   pubapi --> project
@@ -167,6 +171,7 @@ Ask in plain words; each skill's `description` says when it triggers, and Claude
 | `pr-submit` | commit, push to your fork, fill the template, open a draft PR | `submit this PR` |
 | `api-changes` | decide whether a change needs an API-change note, and write it | `does this need a changelog entry?` |
 | `check-tutorials` | find tutorials and examples a change breaks or outdates | `which examples does this change affect?` |
+| `tutorial-prose` | make tutorial text explain why, not narrate what the code does | `make the prose of doc/examples/reconst_dti.py explain why` |
 | `code-map` | map packages and public functions of a repo | `map this repo` |
 | `laconic-docstrings`, `no-obvious-comments` | shorten docstrings, delete restating comments | `tighten the docstrings I added` |
 | `project` | show which project profile applies | `which project rules apply?` |
