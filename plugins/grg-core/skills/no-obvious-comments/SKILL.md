@@ -29,7 +29,7 @@ A comment earns its line only by telling the reader something the code, names an
    - directives and headers: `# noqa`, `# type:`, `# pragma`, `# pep3102: ignore`, `# fmt:`, `# cython:`, license, shebang, encoding.
 3. Code unclear without its obvious comment: make the code clear first (rename, or extract a named function per `develop/public-api`); add a rule 2 comment only if it still needs one.
 4. A kept comment is one line where it fits, without filler (`Note that`, `basically`, `simply`, `Here we`). Over 2 lines only for math, a citation or a rule 2 warning.
-5. Scope: own-line and trailing comments on lines the diff adds or changes in $COMMENT_FILES, or every comment in files the user names. Never touch other comments. Exempt: $TUTORIALS, whose prose and comments `tutorial-prose` judges.
+5. Scope: own-line and trailing comments on lines the diff adds or changes in $COMMENT_FILES, or every comment in files the user names. Never touch other comments. Exempt: $TUTORIALS, whose prose `tutorial-prose` judges and whose code comments stay.
 
 ## Steps
 1. COMMENTS = comments on added lines of DIFF (the caller's diff, else `git diff -U0 HEAD` limited to $COMMENT_FILES, keeping added lines with a comment marker, plus every comment in untracked files), or every comment in the files the user names. Skip markers inside strings.
