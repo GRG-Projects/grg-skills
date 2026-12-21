@@ -2,7 +2,7 @@
 name: develop
 description: Implement a feature or bug fix in the current repository test-first, by clarifying the task, reusing existing code, writing failing tests, coding to the pre-commit style, pruning what the task does not need, and updating affected tutorials and API-change notes. Use when asked to add, fix or change code.
 metadata:
-  invokes: project python-env clarify develop/todo develop/reuse develop/module-functions develop/public-api test-design code-style prune laconic-docstrings no-obvious-comments check-tutorials tutorial-prose api-changes code-map
+  invokes: project python-env editable-install clarify develop/todo develop/reuse develop/module-functions develop/public-api test-design code-style prune laconic-docstrings no-obvious-comments check-tutorials tutorial-prose api-changes code-map
 ---
 
 # Develop
@@ -10,6 +10,7 @@ metadata:
 ## Invokes
 - `project` (invoke skill `project`): first; skip every skill in `$SKIP` and report it as skipped.
 - `python-env` (invoke skill `python-env`): first, before any Python command; prefix every `python`, `pytest`, `pre-commit`, `ruff`, `mypy` and `codespell` command, including those in profile sections, with its RUN.
+- `editable-install` (invoke skill `editable-install`): after `python-env`, when `$PKG` does not import from the checkout or an import or build fails; never install any other way.
 - `clarify` (invoke skill `clarify`): first; no code until requirements have nothing open.
 - `todo` (read `todo/SKILL.md`): after `clarify`; one item per requirement and per step below, kept current to the end.
 - `reuse` (read `reuse/SKILL.md`): per requirement, before writing code.

@@ -57,6 +57,12 @@ For each visual requirement, state what a snapshot shows (which objects, colors,
 2. Step 4: write to the `graphics` rules (`shaders`, `gpu-performance`).
 3. Step 6, after `api-changes`: run `graphics` in `write` mode on the diff and fix every `regression`.
 
+## editable-install
+1. `RUN python -m pip uninstall -y fury` (not installed is fine).
+2. `RUN python -m pip install -e ".[optional,test,style]"`
+3. `RUN pre-commit install --hook-type pre-commit --hook-type commit-msg`
+4. Check: `RUN python -c "import fury"`.
+
 ## pr-submit
 End the PR body, after the last template section, with this note verbatim (required by FURY's `AGENTS.md` until a human has reviewed the change):
 

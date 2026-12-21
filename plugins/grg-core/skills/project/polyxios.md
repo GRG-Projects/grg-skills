@@ -51,6 +51,14 @@ Every PR must close an issue assigned to its author (the `pr_policy` workflow cl
 ## develop
 none
 
+## editable-install
+Needs a C compiler (Windows: MSVC Build Tools) and, on macOS, Homebrew for `libomp`.
+1. `RUN python -m pip uninstall -y polyxios` (not installed is fine); delete `ROOT/build`, the ignored build output, so the extensions rebuild from scratch.
+2. `RUN python -m pip install spin`, then `RUN spin setup` (adds the `upstream` remote and installs the build dependencies, mypy and pre-commit).
+3. `RUN spin install -e` (runs `pip install --no-build-isolation -e .`).
+4. `RUN python -m pip install "pytest>=7" ruff codespell` (the rest of the `dev` extra), then `RUN pre-commit install --hook-type pre-commit --hook-type commit-msg`.
+5. Check: `RUN python -c "import polyxios._core"` (the compiled module).
+
 ## pr-submit
 The template's first line `Closes #` names the issue from `clarify`. No assigned issue known: stop before pushing and ask for its number.
 

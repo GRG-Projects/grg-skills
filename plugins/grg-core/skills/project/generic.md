@@ -49,6 +49,13 @@ none
 ## develop
 none
 
+## editable-install
+A README or CONTRIBUTING command that installs the project in editable mode wins over the steps below; say so. EXTRAS = whichever of `dev`, `test`, `tests` exist in `[project.optional-dependencies]` of `ROOT/pyproject.toml`; no `pyproject.toml`: report `no pyproject.toml` and stop.
+1. `RUN python -m pip uninstall -y $NAME` (not installed is fine).
+2. `[build-system] requires` names Cython, numpy or meson-python (compiled build): `RUN python -m pip install` each of its entries, delete `ROOT/build` when it exists, then `RUN python -m pip install --no-build-isolation -e ".[<EXTRAS comma-joined>]"`. Otherwise `RUN python -m pip install -e ".[<EXTRAS comma-joined>]"`. Plain `.` when EXTRAS is empty.
+3. `ROOT/.pre-commit-config.yaml` exists: `RUN pre-commit install`.
+4. Check: `RUN python -c "import $PKG"`.
+
 ## pr-submit
 none
 

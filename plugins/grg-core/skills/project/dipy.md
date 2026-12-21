@@ -50,6 +50,14 @@ none
 ## develop
 none
 
+## editable-install
+Needs a C compiler (Windows: MSVC Build Tools), pip 25.1 or newer for `--group` (else `RUN python -m pip install -U pip` first) and, on macOS, OpenMP (`doc/devel/installation_from_source.rst`).
+1. `RUN python -m pip uninstall -y dipy` (not installed is fine); delete `ROOT/build`, the ignored build output, so the extensions rebuild from scratch.
+2. `RUN python -m pip install --group build`
+3. `RUN python -m pip install --no-build-isolation -e .`
+4. `RUN python -m pip install --group dev`, then `RUN pre-commit install --hook-type pre-commit --hook-type commit-msg`.
+5. Check: `RUN python -c "from dipy.align import bundlemin"` (a compiled module).
+
 ## pr-submit
 none
 
